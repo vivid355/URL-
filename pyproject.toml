@@ -19,7 +19,7 @@ redis = {extras = ["hiredis"], version = "^4.6.0"}
 [tool.poetry.group.dev.dependencies]
 isort = "^5.12.0"
 ruff = "^0.0.284"
-mypy = "^1.4.1"
+mypy = "^1.14.1"
 black = "^23.7.0"
 pre-commit = "^3.3.3"
 
