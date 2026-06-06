@@ -20,7 +20,7 @@ redis = {extras = ["hiredis"], version = "^4.6.0"}
 isort = "^5.12.0"
 ruff = "^0.0.284"
 mypy = "^1.4.1"
-black = "^23.7.0"
+black = "^24.8.0"
 pre-commit = "^3.3.3"
 
 [tool.poetry.urls]
