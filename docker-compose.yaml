@@ -1,5 +1,13 @@
 version: "3.9"
 services:
+    redis:
+      image: redis:7-alpine
+      ports:
+        - "6379:6379"
+      volumes:
+        - redis-data:/data
+      restart: always
+
     db:  # This service name will be also used as hostname for MONGODB_URI
       image: mongo:5.0.17
       env_file:
@@ -15,6 +23,7 @@ services:
             context: ./
         depends_on:
             - db
+            - redis
         env_file:
             - .env
         ports:
@@ -23,3 +32,4 @@ services:
 
 volumes:
   mongodb-data:
+  redis-data:

@@ -18,7 +18,9 @@ venv/
 .ruff_cache
 
 # Pycharm project settings
+# IDE settings
 .idea/
+.vscode/
 
 # database
 *.db

@@ -1,7 +1,8 @@
 import secrets
 from typing import List
 
-from pydantic import BaseSettings, EmailStr, MongoDsn
+from pydantic import EmailStr, MongoDsn
+from pydantic_settings import BaseSettings
 
 from shortify import __version__
 from shortify.app.core.enums import LogLevel
@@ -42,6 +43,11 @@ class Settings(BaseSettings):
 
     # URLs
     URL_IDENT_LENGTH: int = 7
+
+    # Redis
+    REDIS_URI: str = "redis://redis:6379/0"
+    REDIS_CACHE_ENABLE: bool = True
+    REDIS_CACHE_TTL: int = 3600 * 6  # 6 hours
 
     class Config:
         # Place your .env file under this path
