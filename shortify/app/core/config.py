@@ -13,7 +13,7 @@ MongoDsn.allowed_schemes.add("mongodb+srv")
 
 class Settings(BaseSettings):
     # Application
-    PROJECT_NAME: str = "Shortify"
+    PROJECT_NAME: str = "Yang"
     PROJECT_VERSION: str = __version__
     API_V1_STR: str = "v1"
     DEBUG: bool = True

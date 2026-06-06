@@ -1,11 +1,11 @@
 [tool.poetry]
-name = "shortify"
+name = "yang"
 version = "0.1.10"
-description = "Shortify is a URL shortener RESTful API built with Python and FastAPI."
-authors = ["Iliya <IHosseini083@gmail.com>"]
+description = "Yang — 基于 FastAPI + MongoDB + Redis 的高性能短链接服务"
+authors = ["vivid355"]
 license = "GPL-3.0-only"
 readme = "README.md"
-repository = "https://github.com/IHosseini/Shortify"
+repository = "https://github.com/vivid355/URL-"
 
 [tool.poetry.dependencies]
 python = "^3.8"
@@ -24,7 +24,7 @@ black = "^23.7.0"
 pre-commit = "^3.3.3"
 
 [tool.poetry.urls]
-"Bug Tracker" = "https://github.com/IHosseini/Shortify/issues"
+"Bug Tracker" = "https://github.com/vivid355/URL-/issues"
 
 [tool.isort]
 profile = "black"

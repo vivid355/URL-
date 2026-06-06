@@ -19,7 +19,7 @@ core/config.py（所有配置项定义）
 
 ## 项目概述
 
-Shortify 是一个基于 FastAPI + MongoDB (Beanie ODM) 的短链接 RESTful API 服务，支持用户注册、JWT 认证、API Key 认证、短链接创建（含自定义 slug 和过期时间）、分页排序查询等功能。
+Yang 是一个基于 FastAPI + MongoDB (Beanie ODM) + Redis 的短链接 RESTful API 服务，支持用户注册、JWT 认证、API Key 认证、短链接创建（含自定义 slug 和过期时间）、分页排序查询等功能。
 
 ## 环境配置
 
@@ -39,7 +39,7 @@ Shortify 是一个基于 FastAPI + MongoDB (Beanie ODM) 的短链接 RESTful API
 docker-compose up --build
 ```
 
-这会同时启动 MongoDB 和后端服务。首次启动会自动创建超级管理员账号。
+这会同时启动 MongoDB、Redis 和后端服务。首次启动会自动创建超级管理员账号。
 
 ### 本地开发启动
 

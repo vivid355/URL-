@@ -1,5 +1,5 @@
 <div align="center">
-<h1><a href="https://github.com/IHosseini/Shortify"><b>Shortify</b></a></h1>
+<h1><a href="https://github.com/vivid355/URL-"><b>Yang</b></a></h1>
 <a href="https://www.python.org">
     <img src="https://img.shields.io/badge/Python-3.8+-3776AB.svg?style=flat&logo=python&logoColor=white" alt="Python">
 </a>
@@ -11,224 +11,223 @@
 </a>
 </div>
 
-## Table of Contents
+## 目录
 
-- [Introduction](#introduction)
-- [Features](#features)
-- [Requirements](#requirements)
-- [Setup](#setup)
-    - [1. Clone the repository](#1-clone-the-repository)
-    - [2. Install dependencies](#2-install-dependencies)
-    - [3. Configure environment variables](#3-configure-environment-variables)
-        - [FastAPI Application](#fastapi-application)
-        - [Logging](#logging)
-        - [MongoDB](#mongodb)
-        - [Superuser](#superuser)
-        - [Authentication](#authentication)
-        - [Short URLs](#short-urls)
-    - [4. Run the application](#4-run-the-application)
-        - [Using Docker (Recommended)](#using-docker-recommended)
-        - [Manually](#manually)
-- [Documentation and Usage](#documentation-and-usage)
-- [Project Structure, Modifications and Best Practices](#project-structure-modifications-and-best-practices)
-    - [Creating new API routes](#creating-new-api-routes)
-    - [FastAPI Best Practices](#fastapi-best-practices)
-- [Stack](#stack)
-- [License](#license)
+- [简介](#简介)
+- [功能特性](#功能特性)
+- [环境要求](#环境要求)
+- [快速开始](#快速开始)
+    - [1. 克隆仓库](#1-克隆仓库)
+    - [2. 安装依赖](#2-安装依赖)
+    - [3. 配置环境变量](#3-配置环境变量)
+        - [应用配置](#应用配置)
+        - [日志配置](#日志配置)
+        - [MongoDB 配置](#mongodb-配置)
+        - [Redis 配置](#redis-配置)
+        - [超级管理员配置](#超级管理员配置)
+        - [认证配置](#认证配置)
+        - [短链接配置](#短链接配置)
+    - [4. 启动服务](#4-启动服务)
+        - [Docker 启动（推荐）](#docker-启动推荐)
+        - [手动启动](#手动启动)
+- [API 文档](#api-文档)
+- [项目结构](#项目结构)
+    - [添加新的 API 路由](#添加新的-api-路由)
+- [技术栈](#技术栈)
+- [许可证](#许可证)
 
-## Introduction
+## 简介
 
-_Shortify_ is a fast, fully async and reliable URL shortener RESTful API built with Python and [FastAPI] framework.
-It uses the open source [MongoDB] database for storing shortened URLs data and implements user registration via
-OAuth2 JWT authentication.
+**Yang** 是一个基于 Python + FastAPI 构建的高性能短链接 RESTful API 服务。全异步架构，支持用户注册、JWT 认证、API Key 认证、短链接创建与管理、访问统计等功能。使用 MongoDB 作为持久化存储，Redis 作为热数据缓存层。
 
-## Features
+## 功能特性
 
-- Dockerized and ready to be deployed.
-- Fully async and non-blocking.
-- Uses [FastAPI] framework for API development:
-- Uses [MongoDB] as data store for users and shortened URLs.
-- Extensible architecture for adding new API endpoints and services.
-- Descriptive and well-documented code.
-- OAuth2 (with hashed passwords and JWT tokens) based user authentication.
-- Uses [Poetry] for dependency management.
-- Automated code formatting and linting with [pre-commit] and [black].
-- [CORS (Cross Origin Resource Sharing)](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS) support.
-- Pagination support for listing shortened URLs and users.
-- Structured logging with [structlog].
-- Correlation ID middleware for logging and tracing requests across services.
-- Class-based API endpoints for better code organization and reducing duplication.
-- Fully type annotated code for better IDE support and code quality.
+- 🐳 Docker 一键部署，开箱即用
+- ⚡ 全异步非阻塞架构
+- 🚀 Redis 缓存层，热点短链接毫秒级响应
+- 🔐 OAuth2 JWT + API Key 双认证模式
+- 📄 分页、排序、过滤支持
+- 🌐 CORS 跨域支持
+- 📝 结构化日志（structlog）
+- 🔗 请求追踪 ID（X-Request-ID）
+- 🏷️ 类视图装饰器，减少重复代码
+- 📦 Poetry 依赖管理
+- ✅ pre-commit 代码质量保障（black + isort + ruff + mypy）
 
-## Requirements
+## 环境要求
 
-Manual installation:
+**Docker 部署：**
+- [Docker] + [Docker-Compose]
 
-- Python 3.8 or higher.
-- [Poetry] for dependency management.
-- Up and running [MongoDB] instance (locally or remotely).
+**手动部署：**
+- Python 3.8+
+- [Poetry] 依赖管理工具
+- 运行中的 [MongoDB] 实例
+- 运行中的 Redis 实例（可选，可通过配置关闭）
 
-Using Docker:
+## 快速开始
 
-- [Docker]
-- [Docker-Compose]
-
-## Setup
-
-### 1. Clone the repository
+### 1. 克隆仓库
 
 ```bash
-git clone https://github.com/IHosseini083/Shortify.git
+git clone https://github.com/vivid355/URL-.git
 ```
 
-### 2. Install dependencies
+### 2. 安装依赖
 
-⚠️ **Skip this step if you want to use docker for running the application.**
-
-You need to configure [Poetry] to place the virtual environment in the project directory. To do so, run the following
-command:
+> ⚠️ 如果使用 Docker 启动，可跳过此步骤。
 
 ```bash
 poetry config --local virtualenvs.in-project true
-```
-
-Then, install dependencies:
-
-```bash
 poetry install
 ```
 
-If you're on Linux, you can just skip all the above steps and run the `scripts/install` script:
+Linux 用户也可直接运行安装脚本：
 
 ```bash
-chmod +x scripts/install  # make the script executable
+chmod +x scripts/install
 ./scripts/install
 ```
 
-### 3. Configure environment variables
+### 3. 配置环境变量
 
-You can see the table of all environment variables below. Those marked with `*` are required and **MUST** be set before
-running the application. Rest of them are optional and have default values.
+所有环境变量通过 `.env` 文件注入，前缀为 `SHORTIFY_`。复制 `.env.example` 为 `.env` 后按需修改即可。
 
-**Note:** To set any of these environment variables below, you **MUST** prefix them with `SHORTIFY_` and then set them
-in your shell or in a `.env` file placed at the root directory (e.g. you can copy `.env.example` to `.env`).
-For example, to set `DEBUG` environment variable, you can do the following:
+> 注意：所有环境变量**区分大小写**。
 
-```bash
-export SHORTIFY_DEBUG=True
-```
+#### 应用配置
 
-Also note that **ALL** environment variables are **CASE SENSITIVE**.
+| 变量名 | 说明 | 默认值 | 类型 |
+|--------|------|--------|------|
+| `PROJECT_NAME` | 项目名称 | `Yang` | `string` |
+| `PROJECT_VERSION` | 项目版本 | 当前版本号 | `string` |
+| `API_V1_STR` | API 版本前缀 | `v1` | `string` |
+| `DEBUG` | 调试模式 | `True` | `boolean` |
+| `CORS_ORIGINS` | 允许的跨域来源列表 | `[]`（允许所有） | `list[string]` |
+| `USE_CORRELATION_ID` | 启用请求追踪 ID | `True` | `boolean` |
+| `UVICORN_HOST`* | Uvicorn 监听地址 | `-` | `string` |
+| `UVICORN_PORT`* | Uvicorn 监听端口 | `-` | `integer` |
 
-#### FastAPI Application
+#### 日志配置
 
-| Name                 | Description                                |               Default               |        Type        |
-|----------------------|:-------------------------------------------|:-----------------------------------:|:------------------:|
-| `PROJECT_NAME`       | Project name.                              |             `Shortify`              |      `string`      |
-| `PROJECT_VERSION`    | Project version.                           |   Current version of the project.   |      `string`      |
-| `API_V1_STR`         | API version 1 prefix.                      |                `v1`                 |      `string`      |
-| `DEBUG`              | Debug mode for development.                |               `True`                |     `boolean`      |
-| `CORS_ORIGINS`       | Allowed origins for CORS.                  | An empty list to allow all origins. | `list` of `string` |
-| `USE_CORRELATION_ID` | Use correlation ID middleware for logging. |               `True`                |     `boolean`      |
-| `UVICORN_HOST`*      | Host address for uvicorn server.           |                 `-`                 |      `string`      |
-| `UVICORN_PORT`*      | Port number for uvicorn server.            |                 `-`                 |     `integer`      |
+| 变量名 | 说明 | 默认值 | 类型 |
+|--------|------|--------|------|
+| `LOG_LEVEL` | 日志级别 | `INFO` | `string` |
 
-#### Logging
+#### MongoDB 配置
 
-| Name            | Description                                |        Default        |   Type   |
-|-----------------|:-------------------------------------------|:---------------------:|:--------:|
-| `LOG_LEVEL`     | A logging level from the [logging] module. |        `INFO`         | `string` |
+| 变量名 | 说明 | 默认值 | 类型 |
+|--------|------|--------|------|
+| `MONGODB_URI` | MongoDB 连接地址 | `mongodb://db:27017/` | `string` |
+| `MONGODB_DB_NAME` | 数据库名称 | `shortify` | `string` |
 
-#### MongoDB
+#### Redis 配置
 
-| Name              | Description             |        Default        |   Type   |
-|-------------------|:------------------------|:---------------------:|:--------:|
-| `MONGODB_URI`     | MongoDB connection URI. | `mongodb://db:27017/` | `string` |
-| `MONGODB_DB_NAME` | MongoDB database name.  |      `shortify`       | `string` |
+| 变量名 | 说明 | 默认值 | 类型 |
+|--------|------|--------|------|
+| `REDIS_URI` | Redis 连接地址 | `redis://redis:6379/0` | `string` |
+| `REDIS_CACHE_ENABLE` | 启用缓存 | `True` | `boolean` |
+| `REDIS_CACHE_TTL` | 缓存过期时间（秒） | `21600`（6小时） | `integer` |
 
-#### Superuser
+#### 超级管理员配置
 
-| Name                        | Description                      | Default |   Type   |
-|-----------------------------|:---------------------------------|:-------:|:--------:|
-| `FIRST_SUPERUSER`*          | Username of the first superuser. |   `-`   | `string` |
-| `FIRST_SUPERUSER_EMAIL`*    | Email of the first superuser.    |   `-`   | `string` |
-| `FIRST_SUPERUSER_PASSWORD`* | Password of the first superuser. |   `-`   | `string` |
+| 变量名 | 说明 | 默认值 | 类型 |
+|--------|------|--------|------|
+| `FIRST_SUPERUSER`* | 超级管理员用户名 | `-` | `string` |
+| `FIRST_SUPERUSER_EMAIL`* | 超级管理员邮箱 | `-` | `string` |
+| `FIRST_SUPERUSER_PASSWORD`* | 超级管理员密码 | `-` | `string` |
 
-#### Authentication
+#### 认证配置
 
-| Name                          | Description                              |                       Default                       |   Type    |
-|-------------------------------|:-----------------------------------------|:---------------------------------------------------:|:---------:|
-| `ACCESS_TOKEN_EXPIRE_MINUTES` | Access token expiration time in minutes. |                  `1440` (24 hours)                  | `integer` |
-| `SECRET_KEY`                  | Secret key for signing JWT tokens.       | 43 random characters generated by [secrets] module. | `string`  |
+| 变量名 | 说明 | 默认值 | 类型 |
+|--------|------|--------|------|
+| `ACCESS_TOKEN_EXPIRE_MINUTES` | JWT 过期时间（分钟） | `1440`（24小时） | `integer` |
+| `SECRET_KEY` | JWT 签名密钥 | 随机 43 字符 | `string` |
 
-#### Short URLs
+#### 短链接配置
 
-| Name               | Description                     | Default |   Type    |
-|--------------------|:--------------------------------|:-------:|:---------:|
-| `URL_IDENT_LENGTH` | Length of the shortened URL ID. |   `7`   | `integer` |
+| 变量名 | 说明 | 默认值 | 类型 |
+|--------|------|--------|------|
+| `URL_IDENT_LENGTH` | 短码长度 | `7` | `integer` |
 
-### 4. Run the application
+### 4. 启动服务
 
-After setting all the required and optional environment variables in `.env.example` file, copy it to `.env` file so that
-it's usable both by Docker and _Shortify_ app.
+#### Docker 启动（推荐）
 
-Run the following commands to start up the services:
-
-#### Using Docker (Recommended)
-
-This will start two containers, one for _Shortify_ and another one for [MongoDB].
+一条命令同时启动 MongoDB、Redis 和后端服务：
 
 ```bash
 docker compose up -d
 ```
 
-#### Manually
+#### 手动启动
 
-An up & running [MongoDB] instance is required and `SHORTIFY_MONGODB_URI` environment variable must
-be handled accordingly because its default value is only compatible with Docker installation of the app.
+需要本地运行 MongoDB 和 Redis，并相应修改 `.env` 中的连接地址：
 
 ```bash
 python -m shortify
 ```
 
-If the `SHORTIFY_DEBUG` environment variable is set to `True`, the application will be run in debug mode and will be
-reloaded automatically on code changes.
+服务默认运行在 `http://{UVICORN_HOST}:{UVICORN_PORT}`。
 
-Now your application is available at `http://{SHORTIFY_UVICORN_HOST}:{SHORTIFY_UVICORN_HOST}/`.
+## API 文档
 
-## Documentation and Usage
+启动后访问 `/api/v1/docs` 即可查看 Swagger 交互式 API 文档。
 
-After running the application, you can access the OpenAPI (Swagger) documentation at `/api/v1/docs` endpoint.
+### 核心接口
 
-## Project Structure, Modifications and Best Practices
+| 方法 | 路径 | 说明 | 认证 |
+|------|------|------|------|
+| `POST` | `/api/v1/auth/access-token` | 登录获取 JWT | 用户名+密码 |
+| `POST` | `/api/v1/users` | 注册用户 | 无 |
+| `GET` | `/api/v1/users/me` | 查看当前用户信息 | JWT / API Key |
+| `GET` | `/api/v1/users/me/urls` | 查看我的短链接 | JWT / API Key |
+| `POST` | `/api/v1/urls` | 创建短链接 | JWT / API Key |
+| `GET` | `/api/v1/urls` | 查询短链接列表 | JWT / API Key |
+| `DELETE` | `/api/v1/urls/{ident}` | 删除短链接 | JWT / API Key |
+| `GET` | `/{ident}` | 重定向到原始 URL（302） | 无 |
 
-Structure of `shortify` folder containing main files and folders of the application is consistent and straightforward
-and just by looking at module names it gives you an idea of what's inside it!
+### 认证方式
+
+支持两种认证方式，API Key 优先级更高：
+
+1. **Bearer Token**：Header 中携带 `Authorization: Bearer <jwt_token>`
+2. **API Key**：Query 参数 `?api_key=<your_api_key>`
+
+权限分两级：
+- `get_current_active_user` — 普通用户
+- `get_current_active_superuser` — 管理员
+
+## 项目结构
 
 ```
 ./shortify
 │    __init__.py
-│    __main__.py        # Runs the development server
-├─── app                # Primary app folder
-│   │    main.py        # Contains FastAPI application and its settings
-│   │    __init__.py    # Contains project version variable
-│   ├─── api            # All API views/routes are here
-│   ├─── core           # Core configs and utils for the application
-│   ├─── db             # Database initialization and session (if needded)
-│   ├─── middlewares    # ASGI middlewares for FastAPI application
-│   ├─── models         # Database models
-│   ├─── schemas        # Pydantic schemas
-│   ├─── static         # Static files served at /static endpoint
-│   ├─── utils          # Utilites used by the API
+│    __main__.py              # 开发服务器入口
+├─── app                      # 主应用
+│   │    main.py              # FastAPI 应用实例和生命周期
+│   │    __init__.py          # 版本号
+│   ├─── api                  # API 路由层
+│   │   ├─── v1/endpoints     # 各模块接口（auth、users、urls）
+│   │   ├─── v1/deps.py       # 认证依赖链
+│   │   └─── redirect.py      # 短链接重定向 + 缓存
+│   ├─── core                 # 核心配置
+│   │   ├─── config.py        # 所有配置项
+│   │   ├─── security.py      # JWT + 密码哈希
+│   │   └─── logging.py       # 日志配置
+│   ├─── db                   # 数据库层
+│   │   ├─── init_db.py       # MongoDB 初始化
+│   │   └─── redis.py         # Redis 连接和缓存工具
+│   ├─── middlewares          # ASGI 中间件
+│   ├─── models               # 数据模型（Beanie ODM）
+│   ├─── schemas              # Pydantic 请求/响应模型
+│   ├─── static               # 静态文件
+│   └─── utils                # 工具函数
 ```
 
-### Creating new API routes
+### 添加新的 API 路由
 
-To create new API routes and add them to your main application, you need to create new `fastapi.APIRouter` instances or
-use the existing ones depending on the endpoint you need to implement. All API routers for API version one (v1) are
-located at `shortify/app/api/v1/endpoints` folder and then grouped together in `shortify/app/api/v1/__init__.py` file by
-including
-them in a separate `fastapi.APIRouter` instance that will be added to main app:
+所有 v1 路由统一在 `shortify/app/api/v1/__init__.py` 中注册：
 
 ```python
 # shortify/app/api/v1/__init__.py
@@ -243,100 +242,44 @@ router.include_router(users.router, prefix="/users", tags=["Users"])
 router.include_router(urls.router, prefix="/urls", tags=["URLs"])
 ```
 
-Now let's say you want to add a new router for statistics about short URLs and then add it to your main app, this is how
-you're going to do it:
+添加新模块只需 3 步：
 
-1. Create new module named `stats.py` in `shortify/app/api/v1/endpoints` package.
-2. Create an `fastapi.APIRouter` instance in `stats.py` module.
+1. 在 `shortify/app/api/v1/endpoints/` 下新建模块文件
+2. 创建 `APIRouter` 实例并定义路由
+3. 在 `__init__.py` 中 `include_router` 注册
 
-```python
-# shortify/app/api/v1/endpoints/stats.py
-from fastapi import APIRouter
+## 技术栈
 
-router = APIRouter()
-```
+| 组件 | 用途 |
+|------|------|
+| [FastAPI] | Web 框架 |
+| [MongoDB] | 持久化数据库 |
+| [Redis] | 缓存层 |
+| [beanie] | MongoDB ODM |
+| [structlog] | 结构化日志 |
+| [Poetry] | 依赖管理 |
+| [pre-commit] | Git 提交钩子 |
+| [ruff] | Linter |
+| [black] + [isort] | 代码格式化 |
+| [mypy] | 类型检查 |
 
-3. E.g. Create an API route to get most visited short URLs in descending order
+## 许可证
 
-```python
-# shortify/app/api/v1/endpoints/stats.py
-from fastapi import APIRouter
-from typing import List
-from shortify.app.models import ShortUrl
-
-router = APIRouter()
-
-
-@router.get("/most-visited")
-async def get_most_visited_urls(skip: int = 0, limit: int = 10) -> List[ShortUrl]:
-    # Sort URLs in descending order based on their views
-    return await ShortUrl.find(skip=skip, limit=limit).sort(-ShortUrl.views).to_list()
-```
-
-You could also implement the route using class-based views decorator but since we don't have any dependencies or code
-duplications, this approach was simply enough for our use-case.
-
-4. Finally, add the newly created router to the main router for version one
-
-```python
-# shortify/app/api/v1/__init__.py
-from fastapi import APIRouter
-
-from shortify.app.api.v1.endpoints import stats
-from shortify.app.core.config import settings
-
-router = APIRouter(prefix=f"/{settings.API_V1_STR}")
-# Other routers omitted for brevity
-router.include_router(stats.router, prefix="/stats", tags=["Statistics"])
-```
-
-5. That's it! now you can see the created endpoint in your API docs.
-
-### FastAPI Best Practices
-
-You want to extend the application with the best practices available? check out the below repositories:
-
-- [fastapi-best-practices]
-- [full-stack-fastapi-postgresql] (by FastAPI creator, Sebastián Ramírez)
-
-## Stack
-
-Frameworks and technologies used in _Shortify_
-
-- [FastAPI] (Web framework)
-- [structlog] (Logging)
-- [MongoDB] (Database)
-- [beanie] (ODM)
-- [poetry] (Dependency Management)
-- [pre-commit] (Git hook)
-- [ruff] (Linter)
-- [black] & [isort] (Formatter)
-- [mypy] (Type checker)
-
-## License
-
-This project is licensed under the terms of the [GPL-3.0] license.
+本项目基于 [GPL-3.0] 许可证开源。
 
 <p align="center">&mdash; ⚡ &mdash;</p>
 
-[FastAPI]: https://github.com/tiangolo/fastapi "Modern, high-performance, web framework for building APIs with Python."
-[MongoDB]: https://www.mongodb.com/ "General purpose, document-based, distributed database."
-[Poetry]: https://python-poetry.org/ "Python dependency management and packaging made easy."
-[pre-commit]: https://pre-commit.com/ "A framework for managing and maintaining multi-language pre-commit hooks."
-[black]: https://github.com/psf/black "The uncompromising Python code formatter."
-[GPL-3.0]: https://www.gnu.org/licenses/gpl-3.0.en.html "GNU General Public License v3.0"
-[structlog]: https://www.structlog.org/en/stable/ "Structured logging for Python."
-[logging]: https://docs.python.org/3/library/logging.html "Logging facility for Python."
-[secrets]: https://docs.python.org/3/library/secrets.html "Generate secure random numbers for managing secrets."
-[uvicorn]: https://www.uvicorn.org/ "The lightning-fast ASGI server."
-[gunicorn]: https://gunicorn.org/ "A Python WSGI HTTP Server for UNIX."
-[VSCode]: https://code.visualstudio.com/ "Redefined and optimized code editor for building and debugging modern web and cloud applications."
-[fastapi-best-practices]: https://github.com/zhanymkanov/fastapi-best-practices "Opinionated list of best practices and conventions."
-[full-stack-fastapi-postgresql]: https://github.com/tiangolo/full-stack-fastapi-postgresql "Full stack, modern web application generator. Using FastAPI, PostgreSQL as database, Docker, automatic HTTPS and more."
-[pydantic]: https://github.com/pydantic/pydantic "Data parsing and validation using Python type hints."
-[beanie]: <https://github.com/roman-right/beanie> "Python ODM for MongoDB."
-[isort]: <https://github.com/PyCQA/isort> "A Python utility / library to sort imports."
-[mypy]: https://github.com/python/mypy "Optional static typing for Python."
-[ruff]: https://github.com/charliermarsh/ruff "An extremely fast Python linter, written in Rust."
+[FastAPI]: https://github.com/tiangolo/fastapi "高性能 Python Web 框架"
+[MongoDB]: https://www.mongodb.com/ "通用文档型分布式数据库"
+[Redis]: https://redis.io/ "内存键值数据库"
+[Poetry]: https://python-poetry.org/ "Python 依赖管理与打包工具"
+[pre-commit]: https://pre-commit.com/ "多语言预提交钩子管理框架"
+[black]: https://github.com/psf/black "Python 代码格式化工具"
+[GPL-3.0]: https://www.gnu.org/licenses/gpl-3.0.en.html "GNU 通用公共许可证 v3.0"
+[structlog]: https://www.structlog.org/en/stable/ "Python 结构化日志"
+[beanie]: https://github.com/roman-right/beanie "Python MongoDB ODM"
+[isort]: https://github.com/PyCQA/isort "Python import 排序工具"
+[mypy]: https://github.com/python/mypy "Python 静态类型检查"
+[ruff]: https://github.com/charliermarsh/ruff "极速 Python Linter"
 [Docker]: https://github.com/docker/
-[Docker-Compose]: https://github.com/docker/compose "Define and run multi-container applications with Docker."
+[Docker-Compose]: https://github.com/docker/compose "Docker 多容器编排工具"
